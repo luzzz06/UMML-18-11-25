@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Lista de Alimentos{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">Lista de alimentos USDA (Página {{ page }})</h2>
+
+{% if datos %}
+    <ul class="list-group mb-4">
+        {% for item in datos %}
+        <li class="list-group-item">
+            <h5>{{ item.description }}</h5>
+            <p><strong>FDC ID:</strong> {{ item.fdcId }}</p>
+            <p><strong>Tipo:</strong> {{ item.dataType }}</p>
+            <p><strong>Fecha publicación:</strong> {{ item.publicationDate }}</p>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="d-flex justify-content-between">
+        {% if page|int > 1 %}
+            <a href="/lista?page={{ page|int - 1 }}&size={{ size }}" class="btn btn-secondary">⬅ Anterior</a>
+        {% else %}
+            <span></span>
+        {% endif %}
+
+        <a href="/lista?page={{ page|int + 1 }}&size={{ size }}" class="btn btn-warning">Siguiente ➡</a>
+    </div>
+
+{% else %}
+    <p class="text-muted">No hay datos disponibles.</p>
+{% endif %}
+{% endblock %}
