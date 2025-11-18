@@ -4,7 +4,7 @@ import requests
 app = Flask(__name__)
 app.secret_key = "clave_segura"
 
-API_KEY = "VEr7YZEYHDH1zXXyfrI45sRexTIhhlJG9lOXTJje"
+API_KEY = "ZXBQ7Rlx7lSW7snkFq8QOtceegmeDbEflY0x7n7m"
 USDA_LIST_URL = "https://api.nal.usda.gov/fdc/v1/foods/list"
 
 TRADUCCION_TIPOS = {
